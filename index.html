@@ -902,12 +902,23 @@
       padding: 32px 25px;
       min-height: 300px;
       transform-origin: top center;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .letter-card.unroll-anim {
-      animation: unrollScroll 1.2s ease-out forwards;
-    }
+  animation: letterReveal 1.2s ease-out both;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scaleY(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
 
     .letter-card:before {
       content: '♡';
